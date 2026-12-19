@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">Your activity</span><h1>Hello, {{ user.username }} 👋</h1><p>Manage your shared food and claimed donations.</p></div>
+<div class="dashboard-actions"><a class="btn" href="{% url 'add_donation' %}">+ Add donation</a><a class="btn btn-light" href="{% url 'donation_list' %}">Browse food</a></div>
+<h2 class="subhead">My donations</h2>
+<div class="cards">
+{% for item in my_donations %}
+  <article class="food-card"><div class="food-icon">🥘</div><h3>{{ item.food_name }}</h3><p>{{ item.quantity }}</p><small>📍 {{ item.pickup_address }}</small><p>{% if item.is_claimed %}<span class="tag claimed">Claimed</span>{% else %}<span class="tag">Available</span>{% endif %}</p>
+  <form method="post" action="{% url 'delete_donation' item.pk %}">{% csrf_token %}<button class="delete-btn" type="submit">Delete donation</button></form></article>
+{% empty %}<div class="empty">You have not added any donations yet.</div>{% endfor %}
+</div>
+<h2 class="subhead">Food I claimed</h2>
+<div class="cards">
+{% for item in my_claims %}
+  <article class="food-card"><div class="food-icon">🍛</div><h3>{{ item.food_name }}</h3><p>{{ item.quantity }}</p><small>📍 {{ item.pickup_address }}</small><p class="muted">Donor: {{ item.donor.username }}</p></article>
+{% empty %}<div class="empty">You have not claimed any donations.</div>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-wrap">
+  <span class="eyebrow">Welcome back</span><h1>Login</h1>
+  <form method="post" class="main-form">{% csrf_token %}
+    {% if form.errors %}<p class="error">Please check your username and password.</p>{% endif %}
+    <label>Username</label>{{ form.username }}
+    <label>Password</label>{{ form.password }}
+    <button class="btn full" type="submit">Login</button>
+  </form>
+  <p class="form-foot">New here? <a href="{% url 'register' %}">Create an account</a></p>
+</div>
+{% endblock %}
