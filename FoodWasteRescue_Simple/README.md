@@ -22,12 +22,6 @@ A beginner-friendly Django project for sharing surplus food with people who need
    venv\Scripts\activate
    ```
 
-   macOS/Linux:
-   ```
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
-
 4. Install Django:
    ```
    pip install -r requirements.txt
@@ -46,7 +40,3 @@ A beginner-friendly Django project for sharing surplus food with people who need
 
 7. Open http://127.0.0.1:8000/ in your browser.
 
-## Notes
-- Pickup address is entered manually by the donor. This project does not use GPS or live location tracking.
-- The first registered user can use the website immediately; no admin account is required.
-- To create an admin account, run `python manage.py createsuperuser` and visit `/admin/`.
